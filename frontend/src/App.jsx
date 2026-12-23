@@ -1,10 +1,23 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
   const [search, setSearch] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
+  const [apiStatus, setApiStatus] = useState('Checking...')
+
+  // Connect React with backend
+  useEffect(() => {
+    fetch('http://localhost:5000/api/health')
+      .then((response) => response.json())
+      .then((data) => {
+        setApiStatus(data.message)
+      })
+      .catch(() => {
+        setApiStatus('Backend connection failed')
+      })
+  }, [])
 
   const categories = [
     {
@@ -71,7 +84,6 @@ function App() {
         </form>
 
         <div className="categories">
-
           {filteredCategories.map((category) => (
             <div className="category" key={category.title}>
               <h3>{category.title}</h3>
@@ -84,8 +96,11 @@ function App() {
               No matching resources found.
             </p>
           )}
-
         </div>
+
+        <p className="api-status">
+          Backend Status: {apiStatus}
+        </p>
 
       </main>
 
