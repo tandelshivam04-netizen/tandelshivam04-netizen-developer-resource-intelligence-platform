@@ -10,6 +10,7 @@ app.use(express.json());
 
 // Import routes
 const healthRoutes = require("./routes/healthRoutes");
+const weatherRoutes = require("./routes/weatherRoutes");
 
 // Home route
 app.get("/", (req, res) => {
@@ -18,6 +19,7 @@ app.get("/", (req, res) => {
 
 // Use health routes
 app.use("/api", healthRoutes);
+app.use("/api/weather", weatherRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;

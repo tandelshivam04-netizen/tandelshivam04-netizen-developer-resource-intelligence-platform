@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Open-Meteo",
+        "type": "Weather API",
+        "description": "Provides weather forecast and historical weather data.",
+        "dataFields": [
+            "temperature",
+            "humidity",
+            "wind_speed",
+            "weather_condition"
+        ]
+    },
+    {
+        "id": 2,
+        "name": "OpenWeather",
+        "type": "Weather API",
+        "description": "Provides current weather and forecast information.",
+        "dataFields": [
+            "temperature",
+            "humidity",
+            "wind_speed",
+            "weather_condition"
+        ]
+    }
+]
