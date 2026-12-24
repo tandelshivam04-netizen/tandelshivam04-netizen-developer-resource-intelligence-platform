@@ -155,4 +155,19 @@ footer {
     color: #94a3b8;
     padding: 25px;
   }
+
+}
+
+.api-status {
+  margin-top: 20px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.weather-section {
+  margin-top: 10px;
+}
+
+.weather-section h2 {
+  margin-bottom: 20px;
 }

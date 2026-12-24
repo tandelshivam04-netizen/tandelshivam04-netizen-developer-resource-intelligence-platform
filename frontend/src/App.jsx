@@ -6,6 +6,29 @@ function App() {
   const [search, setSearch] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
   const [apiStatus, setApiStatus] = useState('Checking...')
+  const [weatherResources, setWeatherResources] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+
+  useEffect(() => {
+    fetch('http://localhost:5000/api/weather')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch weather resources')
+        }
+        return response.json()
+      })
+      .then((data) => {
+        setWeatherResources(data.data)
+        setLoading(false)
+      })
+      .catch((err) => {
+        setError(err.message)
+        setLoading(false)
+      })
+  }, [])
+
 
   // Connect React with backend
   useEffect(() => {
@@ -101,6 +124,42 @@ function App() {
         <p className="api-status">
           Backend Status: {apiStatus}
         </p>
+
+        <section className="weather-section">
+
+          <h2>Available Weather APIs</h2>
+
+          {loading && <p>Loading weather resources...</p>}
+
+          {error && <p>{error}</p>}
+
+          {!loading && !error && (
+            <div className="categories">
+
+              {weatherResources.map((resource) => (
+                <div className="category" key={resource.id}>
+
+                  <h3>{resource.name}</h3>
+
+                  <p>{resource.description}</p>
+
+                  <p><strong>Type:</strong> {resource.type}</p>
+
+                  <p><strong>Available Fields:</strong></p>
+
+                  <ul>
+                    {resource.dataFields.map((field) => (
+                      <li key={field}>{field}</li>
+                    ))}
+                  </ul>
+
+                </div>
+              ))}
+
+            </div>
+          )}
+
+        </section>
 
       </main>
 
