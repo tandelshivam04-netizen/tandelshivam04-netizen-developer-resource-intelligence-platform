@@ -111,39 +111,55 @@ function App() {
     <div className="app">
 
       {/* Navigation */}
+
       <nav className="navbar">
-        <h2>DRIP<span>.</span></h2>
+        <h2 className="brand">
+          DRIP<span>.</span>
+        </h2>
 
         <div className="nav-links">
-          <button onClick={() => {
-            setSelectedResource(null)
-            setActiveSection('home')
-          }}>
+          <button
+            className={activeSection === 'home' ? 'active' : ''}
+            onClick={() => {
+              setSelectedResource(null)
+              setActiveSection('home')
+            }}
+          >
             Home
           </button>
 
-          <button onClick={() => {
-            setSelectedResource(null)
-            setActiveSection('explore')
-          }}>
+          <button
+            className={activeSection === 'explore' ? 'active' : ''}
+            onClick={() => {
+              setSelectedResource(null)
+              setActiveSection('explore')
+            }}
+          >
             Explore
           </button>
 
-          <button onClick={() => {
-            setSelectedResource(null)
-            setActiveSection('projects')
-          }}>
+          <button
+            className={activeSection === 'projects' ? 'active' : ''}
+            onClick={() => {
+              setSelectedResource(null)
+              setActiveSection('projects')
+            }}
+          >
             My Projects
           </button>
 
-          <button onClick={() => {
-            setSelectedResource(null)
-            setActiveSection('explore')
-          }}>
-            Get Started
+          <button
+            className="nav-cta"
+            onClick={() => {
+              setSelectedResource(null)
+              setActiveSection('explore')
+            }}
+          >
+            Get Started <span>↗</span>
           </button>
         </div>
       </nav>
+
 
       <main className="hero">
 
