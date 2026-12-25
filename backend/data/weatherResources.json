@@ -9,7 +9,9 @@
             "humidity",
             "wind_speed",
             "weather_condition"
-        ]
+        ],
+        "website": "https://open-meteo.com/",
+        "documentation": "https://open-meteo.com/en/docs"
     },
     {
         "id": 2,
@@ -21,6 +23,8 @@
             "humidity",
             "wind_speed",
             "weather_condition"
-        ]
+        ],
+        "website": "https://openweathermap.org/",
+        "documentation": "https://openweathermap.org/api"
     }
 ]

@@ -10,7 +10,7 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-
+  // Fetch weather resources
   useEffect(() => {
     fetch('http://localhost:5000/api/weather')
       .then((response) => {
@@ -28,7 +28,6 @@ function App() {
         setLoading(false)
       })
   }, [])
-
 
   // Connect React with backend
   useEffect(() => {
@@ -143,7 +142,9 @@ function App() {
 
                   <p>{resource.description}</p>
 
-                  <p><strong>Type:</strong> {resource.type}</p>
+                  <p>
+                    <strong>Type:</strong> {resource.type}
+                  </p>
 
                   <p><strong>Available Fields:</strong></p>
 
@@ -152,6 +153,28 @@ function App() {
                       <li key={field}>{field}</li>
                     ))}
                   </ul>
+
+                  <p>
+                    <strong>Website:</strong>{' '}
+                    <a
+                      href={resource.website}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Visit Website
+                    </a>
+                  </p>
+
+                  <p>
+                    <strong>Documentation:</strong>{' '}
+                    <a
+                      href={resource.documentation}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View Documentation
+                    </a>
+                  </p>
 
                 </div>
               ))}
