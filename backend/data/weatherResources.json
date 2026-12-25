@@ -11,7 +11,13 @@
             "weather_condition"
         ],
         "website": "https://open-meteo.com/",
-        "documentation": "https://open-meteo.com/en/docs"
+        "documentation": "https://open-meteo.com/en/docs",
+        "features": [
+            "Weather Forecast",
+            "Historical Weather Data",
+            "Multiple Weather Parameters"
+        ],
+        "access": "Free API access"
     },
     {
         "id": 2,
@@ -25,6 +31,12 @@
             "weather_condition"
         ],
         "website": "https://openweathermap.org/",
-        "documentation": "https://openweathermap.org/api"
+        "documentation": "https://openweathermap.org/api",
+        "features": [
+            "Current Weather Data",
+            "Weather Forecast",
+            "Multiple Weather Parameters"
+        ],
+        "access": "Free tier available; limits apply"
     }
 ]
